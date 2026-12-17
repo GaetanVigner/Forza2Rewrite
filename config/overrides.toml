@@ -1,0 +1,14 @@
+# Manual analysis fixes for Forza Motorsport 2 (default.xex).
+
+[functions]
+# Branch targets the analyzer does not reach.
+0x8266A7BC = {}
+0x827CBAB0 = {}
+0x823F70A0 = {}
+0x823F7A48 = {}
+# Code reached only by a b from another function: the tail of sub_82756580 after its call to a function that does
+# not return, and three epilogues (lwz r12,-8(r1); mtlr r12; blr) that a neighbouring function's code shares.
+0x82756590 = {}
+0x8276C388 = {}
+0x8279FF14 = {}
+0x827A7034 = {}
