@@ -61,7 +61,7 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
-<!-- title_readme:built-on begin 2d3aab28 -->
+<!-- title_readme:built-on begin 97e5353a -->
 ## Built on
 
 - **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
@@ -79,6 +79,9 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 - [Mirror's Edge](https://github.com/GaetanVigner/MirrorsEdgeRewrite)
 - [WWE SmackDown vs. Raw 2009](https://github.com/GaetanVigner/SvR2009Rewrite)
 - [Split/Second](https://github.com/GaetanVigner/SplitSecondRewrite)
+- [Far Cry 3](https://github.com/GaetanVigner/FarCry3Rewrite)
+- [Forza Motorsport 2](https://github.com/GaetanVigner/Forza2Rewrite) (this repository)
+- [Fable II](https://github.com/GaetanVigner/Fable2Rewrite)
 
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
