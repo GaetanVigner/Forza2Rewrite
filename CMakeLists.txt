@@ -33,6 +33,7 @@ set(FORZA2_ANY360_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Any360" CACHE PATH "Any360
 add_subdirectory("${FORZA2_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(forza2 PRIVATE any360_host_rexglue)
 any360_bind_xapi_fibers(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
+any360_bind_xdk_crt(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
 
 # -DFORZA2_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
