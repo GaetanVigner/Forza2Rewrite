@@ -1,0 +1,39 @@
+{
+ "title": "Forza Motorsport 2",
+ "date": "2026-12-18",
+ "any360": "0.1.887 (71335c2c)",
+ "system_calls": {
+  "total": 265,
+  "any360": 265,
+  "ready": 0,
+  "runtime": 0,
+  "stub": 0,
+  "missing": 0
+ },
+ "gpu_units": {
+  "total": 285,
+  "native": 285,
+  "bound": true
+ },
+ "functions": {
+  "total": 50411,
+  "native": 0,
+  "verified": 0,
+  "library": 0,
+  "middleware": 0,
+  "recompiled": 50411
+ },
+ "game_functions": {
+  "total": 50411,
+  "native": 0,
+  "verified": 0
+ },
+ "instructions": {
+  "total": 1951981,
+  "native": 0,
+  "verified": 0,
+  "library": 0,
+  "middleware": 0,
+  "recompiled": 1951981
+ }
+}

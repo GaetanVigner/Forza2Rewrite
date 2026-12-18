@@ -2,10 +2,10 @@
 <img src="docs/icon.png" alt="Forza Motorsport 2 icon" width="128" height="128" align="right"/>
 
 <!-- title_readme:icon end -->
-<!-- title_readme:header begin ce48ef37 -->
+<!-- title_readme:header begin 18f0c859 -->
 # Forza Motorsport 2 (Xbox 360) — native PC recompilation (static recomp) on Any360
 
-**Forza Motorsport 2 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the first title on Any360 that runs its code on guest fibers (XAPI's SwitchToFiber, on host fibers).
+**Forza Motorsport 2 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: its coroutines run on Any360's guest fibers (XAPI's fiber family on host fibers).
 
 <!-- title_readme:header end -->
 <!-- title_readme:badges begin f8f97d7d -->
@@ -35,9 +35,19 @@ Not measured yet.
 
 <!-- title_readme:progress end -->
 <!-- progress:begin -->
+[![Forza Motorsport 2: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
+
+| | Where it stands |
+|---|---|
+| **System calls** | 265 of 265 on `any360::sys` |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features |
+| **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
+| **Game code** | 0 of 50,411 functions rewritten in C++ (0%) |
+
+Updated 2026-12-18, built and tested with Any360 0.1.887 (71335c2c). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-<!-- title_readme:stages begin 100529ac -->
+<!-- title_readme:stages begin e73eb78c -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
@@ -45,7 +55,7 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `default.xex` fully translated (the branch targets the analyzer misses are declared in [config/overrides.toml](config/overrides.toml), the functions reached only through data in [config/discovered-functions.toml](config/discovered-functions.toml)) |
 | System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU) |
-| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | XAPI's SwitchToFiber bound to Any360's guest fibers; the C runtime and the other XDK functions Any360 already has are not bound yet |
+| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | XAPI's fiber family (SwitchToFiber, CreateFiber, DeleteFiber, ConvertThreadToFiber, ConvertFiberToThread) bound to Any360's guest fibers, found by their instructions at build time; the C runtime and the other XDK functions Any360 already has are not bound yet |
 | Game code | C++ rewritten function by function, checked against the recompiled original | in progress (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
