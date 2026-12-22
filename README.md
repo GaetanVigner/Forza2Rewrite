@@ -8,6 +8,8 @@
 **Forza Motorsport 2 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: its coroutines run on Any360's guest fibers (XAPI's fiber family on host fibers).
 
 <!-- title_readme:header end -->
+**Status: Alpha.** Playable from boot to a race's results screen, but slow: about 14 to 16 frames a second in a race (menus at 60). Saves are written and read back, audio plays, and a career event starts and runs. Not checked yet: a career race to its end, force feedback on a real controller.
+
 <!-- title_readme:badges begin f8f97d7d -->
 [![Latest release](https://img.shields.io/github/v/release/GaetanVigner/Forza2Rewrite?label=release)](https://github.com/GaetanVigner/Forza2Rewrite/releases/latest) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 
