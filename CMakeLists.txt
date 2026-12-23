@@ -49,6 +49,7 @@ set(FORZA2_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
+    src/glyph_adapter.cpp
     src/input_lock.cpp
     src/xdk_natives.cpp
 )
@@ -70,6 +71,9 @@ target_link_libraries(forza2 PRIVATE any360_host_rexglue)
 any360_bind_xapi_fibers(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
 any360_bind_xdk_crt(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
 any360_bind_d3d_textures(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
+
+# The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
+any360_copy_glyphs(forza2)
 
 # -DFORZA2_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.

@@ -9,6 +9,7 @@
 
 #include "any360/host/settings.h"
 #include "any360_graphics.h"
+#include "glyph_adapter.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -33,10 +34,12 @@ class Forza2App : public rex::ReXApp {
     forza2::StartAny360GraphicsIfAsked();
     any360::host::rexglue::SetDefaultSystemGroups("all");
     any360::host::rexglue::StartSystemFromSettings(game_data_root(), user_data_root());
+    forza2::StartGlyphAdapter();  // the pad prompts on Any360's glyph sets
   }
 
   // The system binding's own threads (the audio pump, the XMA decoder) stop before the runtime shuts down.
   void OnShutdown() override {
+    forza2::StopGlyphAdapter();
     any360::host::rexglue::StopSystemFromSettings();
   }
 
