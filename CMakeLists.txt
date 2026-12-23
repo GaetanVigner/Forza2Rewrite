@@ -8,7 +8,41 @@ project(forza2 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(generated/rexglue.cmake)
+# Codegen needs the disc (game/default.xex). A tree without it (generated/ copied from a checkout that has it, e.g. a
+# Linux build) builds that code as it is: generated/rexglue.cmake (rewritten by every codegen run) is included with
+# its codegen step turned into a stamp and without its depfile (written with the other checkout's paths).
+# FORZA2_CODEGEN=ON or OFF forces either; AUTO picks ON when game/default.xex exists or nothing was generated.
+set(FORZA2_CODEGEN "AUTO" CACHE STRING "Run codegen in the build: ON, OFF or AUTO (when game/default.xex exists)")
+set_property(CACHE FORZA2_CODEGEN PROPERTY STRINGS AUTO ON OFF)
+set(_forza2_codegen ${FORZA2_CODEGEN})
+if(_forza2_codegen STREQUAL "AUTO")
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/game/default.xex"
+     OR NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/sources.cmake")
+    set(_forza2_codegen ON)
+  else()
+    set(_forza2_codegen OFF)
+  endif()
+endif()
+if(_forza2_codegen)
+  include(generated/rexglue.cmake)
+else()
+  file(READ "${CMAKE_CURRENT_SOURCE_DIR}/generated/rexglue.cmake" _forza2_rexglue)
+  set(_forza2_codegen_command
+    "COMMAND $<TARGET_FILE:rex::rexglue> codegen \${CMAKE_CURRENT_SOURCE_DIR}/forza2_manifest.toml")
+  set(_forza2_codegen_depfile "DEPFILE \"\${CMAKE_CURRENT_SOURCE_DIR}/generated/default/codegen.d\"")
+  string(FIND "${_forza2_rexglue}" "${_forza2_codegen_command}" _forza2_at_command)
+  string(FIND "${_forza2_rexglue}" "${_forza2_codegen_depfile}" _forza2_at_depfile)
+  if(_forza2_at_command EQUAL -1 OR _forza2_at_depfile EQUAL -1)
+    message(FATAL_ERROR "generated/rexglue.cmake: its codegen step is not the expected one; regenerate on the disc's checkout")
+  endif()
+  string(REPLACE "${_forza2_codegen_command}"
+    "COMMAND \${CMAKE_COMMAND} -E touch \"\${CMAKE_CURRENT_SOURCE_DIR}/generated/default/codegen.build.stamp\""
+    _forza2_rexglue "${_forza2_rexglue}")
+  string(REPLACE "${_forza2_codegen_depfile}" "" _forza2_rexglue "${_forza2_rexglue}")
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rexglue_without_codegen.cmake" "${_forza2_rexglue}")
+  message(STATUS "Codegen skipped (FORZA2_CODEGEN=${FORZA2_CODEGEN}): the generated code is built as it is")
+  include("${CMAKE_CURRENT_BINARY_DIR}/rexglue_without_codegen.cmake")
+endif()
 
 # Sources
 set(FORZA2_SOURCES
