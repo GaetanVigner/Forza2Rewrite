@@ -18,7 +18,7 @@ extern "C" void sub_8236E780(PPCContext& __restrict ctx, uint8_t* base);
     (::any360::host::rexglue::xdk::d3d_state::g_scissor_packets = &sub_8236E780, true);
 
 // XAudio (tools/xaudio_bindings.py forza2): the mix with lock 0x829F102C, XMemSet sub_8240BDF0 stepping by the global
-// 0x82997D54, vmaddfp split; its ramp, form A; the I3DL2 reverb, build B.
+// 0x82997D54, vmaddfp fused; its ramp, form A; the I3DL2 reverb, build B.
 ANY360_XDK_BIND_XAUDIO_MIX(823F29A8, 0x829F102C, 0x82997D54, kFused)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(823F2880, kA, kFused)
 ANY360_XDK_BIND_XAUDIO_I3DL2(823EFE68, kB, kFused)
