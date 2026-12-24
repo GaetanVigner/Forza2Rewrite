@@ -63,6 +63,11 @@ ANY360_XDK_BIND(82411820, XapiGetLastError)  // GetLastError
 ANY360_XDK_BIND_WITH(8240BDF0, XMemSet, 0x82997D54)  // XMemSet
 ANY360_XDK_BIND_WITH(8240BAA8, XMemCpy, 0x82997D50)  // XMemCpy
 
+// libpng
+ANY360_XDK_BIND(823B1050, PngReadFilterRow)  // png_read_filter_row
+
+// zlib
+ANY360_XDK_BIND(823C58B8, ZlibInflateFast)  // zlib inflate_fast
 
 // D3D (the fields they read: src/d3d_layout.h)
 ANY360_XDK_BIND(823697D8, D3dState<::any360::host::rexglue::xdk::d3d_state::ResourceType>)  // D3DResource_GetType
