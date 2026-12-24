@@ -49,8 +49,8 @@ set(FORZA2_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
+    src/frame_limiter.cpp
     src/glyph_adapter.cpp
-    src/input_lock.cpp
     src/xdk_natives.cpp
 )
 

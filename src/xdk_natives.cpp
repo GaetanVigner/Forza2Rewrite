@@ -43,10 +43,25 @@ ANY360_XDK_BIND(8241DE18, CrtTolower)  // tolower
 ANY360_XDK_BIND(82757FC0, CrtToupper)  // toupper
 ANY360_XDK_BIND(82758708, CrtStrncat)  // strncat
 ANY360_XDK_BIND(82803CE8, CrtWcsncpy)  // wcsncpy
+ANY360_XDK_BIND(82414530, CrtMemset)  // memset
+ANY360_XDK_BIND(824145D0, CrtStricmp)  // _stricmp
+// sin and cos with this build's tables (CrtTrigBuild: its globals, constants and table)
+static constexpr ::any360::xdk::CrtTrigBuild kTrig{0x82997E88, 0x82001BA8, 0x82998278};
+ANY360_XDK_BIND_WITH(82413ED8, CrtSin, kTrig)  // sin
+ANY360_XDK_BIND_WITH(82413FA8, CrtCos, kTrig)  // cos
+// asin and atan2 with this build's coefficient tables
+static constexpr ::any360::xdk::CrtAsinBuild kAsin{0x82997F80};
+static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x82997DD0};
+ANY360_XDK_BIND_WITH(82417300, CrtAsin, kAsin)  // asin
+ANY360_XDK_BIND_WITH(82413D68, CrtAtan2, kAtan2)  // atan2
+ANY360_XDK_BIND(82413E98, CrtCeilNative)  // ceil (runs with --any360_xdk_unchecked=true until verified)
+ANY360_XDK_BIND(82414080, CrtFloorNative)  // floor (runs with --any360_xdk_unchecked=true until verified)
 
 // XAPI
 ANY360_XDK_BIND(824117D0, XapiSetLastError)  // SetLastError
 ANY360_XDK_BIND(82411820, XapiGetLastError)  // GetLastError
+ANY360_XDK_BIND_WITH(8240BDF0, XMemSet, 0x82997D54)  // XMemSet
+ANY360_XDK_BIND_WITH(8240BAA8, XMemCpy, 0x82997D50)  // XMemCpy
 
 // libpng
 ANY360_XDK_BIND(823B1050, PngReadFilterRow)  // png_read_filter_row
