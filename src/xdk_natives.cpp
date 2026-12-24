@@ -202,7 +202,7 @@ ANY360_XDK_BIND(82376FE8, D3dState<::any360::host::rexglue::xdk::d3d_state::Flus
 ANY360_XDK_BIND_WITH(82382928, D3dDirtyWords, forza2_d3d::kLayout.command_cursor)  // D3D dirty words
 ANY360_XDK_BIND_WITH(82382CC8, D3dDirtyConstants, forza2_d3d::kLayout.command_cursor)  // D3D dirty constants
 
-// The self-test's cases of the D3D and XAudio replacements above (any360_d3d_selftest): the title's own code and the
+// The self-test's cases of the D3D, C runtime and XAudio replacements above (any360_d3d_selftest): the title's own code and the
 // replacement on generated inputs, on a copy of the device.
 #include "any360/host/d3d_cases.h"
 #include "any360/host/xdk_cases.h"
@@ -346,6 +346,8 @@ ANY360_D3D_CASE(f823715c0, "D3DDevice_SetViewport", __imp__sub_823715C0, State<x
 ANY360_D3D_CASE(f82376fe8, "D3D_FlushCpuCacheRange", __imp__sub_82376FE8, State<xs::FlushCpuRange, cs::FlushRange>);
 ANY360_D3D_CASE(f82382928, "D3D dirty words", __imp__sub_82382928, DirtyUpload<48, true>);
 ANY360_D3D_CASE(f82382cc8, "D3D dirty constants", __imp__sub_82382CC8, DirtyUpload<48, false>);
+ANY360_D3D_CASE(crt_sptype, "_sptype", __imp__sub_8241D030, CrtDoubleToR3<&::any360::xdk::CrtSptype>);
+ANY360_D3D_CASE(crt_wcscmp, "wcscmp", __imp__sub_824171C0, CrtWcscmpCase);
 ANY360_D3D_CASE(xaudio_fill_256, "XAudio fill 256", __imp__sub_823F3E08, XAudioFillCase<256>);
 ANY360_D3D_CASE(xaudio_fill_512, "XAudio fill 512", __imp__sub_823F3CD0, XAudioFillCase<512>);
 ANY360_D3D_CASE(xaudio_fill_1024, "XAudio fill 1024", __imp__sub_823F3E70, XAudioFillCase<1024>);
