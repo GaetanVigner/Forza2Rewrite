@@ -63,6 +63,17 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
+## What still runs on ReXGlue
+
+Offline audit against Any360 0.1.1452 (2026-12-25): of the game's 265 imports, 11 are still answered by ReXGlue's runtime.
+
+- **Present in `any360::sys`, but bound by neither of Any360's binding includes** (`system_exports.inc`, the graphics binding): VdEnableDisableClockGating, VdGetCurrentDisplayGamma, VdGetCurrentDisplayInformation, VdIsHSIOTrainingSucceeded, VdPersistDisplay, VdQueryVideoFlags, VdQueryVideoMode, VdRetrainEDRAM, VdRetrainEDRAMWorker, VdSetDisplayMode, XGetVideoMode. Any360's F95 (an opt-in binding include, with a test) covers these for every title.
+- **Missing from Any360:** none.
+- **Online only:** none on ReXGlue. The network and Xbox Live calls are bound to `any360::sys`, which stubs some of them (see Any360's BLOCKERS.md).
+- **The runtime's base:** the recompiled code's context and memory, startup, logging and settings, plus the loader and the window (Any360's own host is not started).
+- **Controller input:** goes through `any360::sys` and Any360's input lock; the port has no input code of its own.
+- **Button prompts:** drawn by Any360's glyph pages. The port only recognises the game's button art (`src/glyph_adapter.cpp`).
+
 <!-- title_readme:built-on begin 97e5353a -->
 ## Built on
 
