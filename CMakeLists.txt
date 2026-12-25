@@ -69,6 +69,7 @@ add_subdirectory("${FORZA2_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(forza2 PRIVATE any360_host_rexglue)
 any360_bind_xapi_fibers(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
 any360_bind_xdk_crt(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
+any360_d3d_layout(forza2 forza2 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 any360_bind_d3d_textures(forza2 ${CMAKE_CURRENT_SOURCE_DIR}/generated/default)
 
 # The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
