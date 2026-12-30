@@ -1,7 +1,3 @@
-<!-- title_readme:icon begin ea55ab6e -->
-<img src="docs/icon.png" alt="Forza Motorsport 2 icon" width="128" height="128" align="right"/>
-
-<!-- title_readme:icon end -->
 <!-- title_readme:header begin 18f0c859 -->
 # Forza Motorsport 2 (Xbox 360) — native PC recompilation (static recomp) on Any360
 
